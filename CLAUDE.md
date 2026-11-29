@@ -8,7 +8,8 @@ You are building a personal portfolio website for **Alaa Elmasry**, a Shopify de
 
 The site is built and deployed at **https://3laaelmasry.github.io/** (repo: `3laaElmasry/3laaElmasry.github.io`). Phases 0–7 below are complete.
 
-> **⚠️ Not pushed yet (2026-11-29):** the black/magenta redesign, the preloader, the new portrait, Ninja, the project pages and all the new animations are in the local folder `D:\Portfolio` but **not on GitHub yet**, so the live site still shows the old white version. See `HANDOFF.md` for the exact push steps and the cleanup to do first.
+> **⚠️ Not pushed yet (2026-11-29):** `origin/main` also has 3 commits from 2026-11-15 (white redesign + Supabase admin dashboard) that this folder never received; the owner keeps tonight's design and wants the admin dashboard back on top of it — see `HANDOFF.md` phases A and B.
+> the black/magenta redesign, the preloader, the new portrait, Ninja, the project pages and all the new animations are in the local folder `D:\Portfolio` but **not on GitHub yet**, so the live site still shows the old white version. See `HANDOFF.md` for the exact push steps and the cleanup to do first.
 
 This file is kept up to date as the **current** source of truth, not just the original brief — sections 3 and 4 in particular reflect owner-requested changes made after the initial launch (project order, the navbar logo, and which sections are carousels vs. static cards). `DECISIONS.md` has the full chronological history, including approaches that were tried and then reverted (e.g. a chat-interface redesign of the Work section, reverted back to cards because the owner didn't like it).
 
