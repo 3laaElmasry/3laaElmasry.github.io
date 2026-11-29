@@ -143,7 +143,7 @@ Converted every remaining static grid into a carousel using the shared `utils/ca
 
 - `origin/main` had three commits from 2026-11-15 (`1dc9a92`, `357d4e3`, `463d883`: a white redesign, a Supabase admin, a page without carousels) that this folder never received. The owner chose the black/magenta design, so `git merge -s ours origin/main` (commit `fd5e950`) keeps their history without taking any of their file changes and without a force-push. The scratch folder `Claude outputs/` was deleted; nothing referenced it. Live and verified: `/` plus all six `/work/<id>/` pages.
 
-## 2026-11-29 — Phase B: admin dashboard back, connected to the new site
+## 2026-11-29 — Phase B: admin dashboard back, connected to the new site (commit `4e17f35`)
 
 - Restored from `463d883`: `admin.html`, `src/admin/`, `src/config/supabase.js`, `src/content/`, `supabase/`, `scripts/build-seed.mjs`, `vercel.json`, and `@supabase/supabase-js` at the same pinned `2.119.0`. Rules kept: the public site never loads supabase-js, it renders from the bundle or cache first and survives Supabase being down, an empty database means "not set up", RLS with public read and admin-only writes.
 - **Data model:** `projects.screenshots` (jsonb) already holds every image key the phone-first site uses (`mobileFull`, `mobileGallery`, `desktop`, `mobile`, `desktopSecondary`, `mobileSecondary`), so no new image columns; `migrations/2026-11-29-phone-first.sql` makes sure the columns exist on an older database, allows no challenge/result, and enforces a single featured project (partial unique index). The form edits all of these keys, including a multi-file "More phone pages" gallery.
