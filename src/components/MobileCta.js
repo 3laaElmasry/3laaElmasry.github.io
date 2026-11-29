@@ -21,18 +21,21 @@ export function initMobileCta(startSelector = '#top', endSelector = '#contact') 
   if (!bar) return;
   const start = document.querySelector(startSelector);
   const end = document.querySelector(endSelector);
-  const state = { startVisible: true, endVisible: false };
+  const footer = document.querySelector('.footer');
+  const state = { startVisible: true, endVisible: false, footerVisible: false };
   observer?.disconnect();
   observer = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.target === start) state.startVisible = e.isIntersecting;
       if (e.target === end) state.endVisible = e.isIntersecting;
+      if (e.target === footer) state.footerVisible = e.isIntersecting;
     });
-    const show = !state.startVisible && !state.endVisible;
+    const show = !state.startVisible && !state.endVisible && !state.footerVisible;
     bar.classList.toggle('is-visible', show);
     bar.toggleAttribute('inert', !show);
   });
   if (start) observer.observe(start);
   else state.startVisible = false;
   if (end) observer.observe(end);
+  if (footer) observer.observe(footer);
 }

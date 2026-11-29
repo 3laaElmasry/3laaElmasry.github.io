@@ -28,9 +28,8 @@
     box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.9);
   }
 
-  /* room so the bar never covers the end of the page */
   .footer {
-    padding-block-end: calc(var(--space-9) + env(safe-area-inset-bottom, 0px));
+    padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
   }
 }
 

@@ -1,24 +1,17 @@
+/* Slim band of four numbers under the hero (one row at every width). */
 .stats {
-  padding-block: var(--space-7);
+  padding-block: var(--space-5);
   border-block: 1px solid var(--line);
 }
 
-.stats__head {
-  margin-block-end: var(--space-5);
-  justify-content: flex-end;
-}
-
-/* all four stats fit on one row from tablet up, so the arrows are only needed on phones */
-@media (min-width: 640px) {
-  .stats .stats__head {
-    display: none;
-  }
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .stats__item {
-  width: 42%;
   text-align: center;
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-2) var(--space-2);
   border-inline-start: 1px solid var(--line);
 }
 
@@ -26,15 +19,9 @@
   border-inline-start: 0;
 }
 
-@media (min-width: 640px) {
-  .stats__item {
-    width: calc(25% - var(--space-5) * 3 / 4);
-  }
-}
-
 .stats__value {
   font-family: var(--font-numeric);
-  font-size: var(--fs-stat);
+  font-size: clamp(1.45rem, 3.2vw, 2.4rem);
   font-weight: 400;
   background: var(--accent-gradient);
   -webkit-background-clip: text;
@@ -42,15 +29,22 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   line-height: 1.1;
-  margin-block-end: var(--space-3);
+  margin-block-end: var(--space-1);
 }
 
 .stats__label {
-  font-size: var(--fs-small);
-  letter-spacing: 0.06em;
-  color: var(--ink-2);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  line-height: 1.35;
 }
 
 html[lang='ar'] .stats__label {
   letter-spacing: 0;
+}
+
+@media (max-width: 640px) {
+  .stats {
+    padding-block: var(--space-4);
+  }
 }

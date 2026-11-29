@@ -1,13 +1,10 @@
 import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { getWhatsAppUrl } from '../utils/whatsapp.js';
-import { getSite, getSocials } from '../content/store.js';
-import { CarouselNav } from './CarouselNav.js';
-import { initCarousel } from '../utils/carousel.js';
+import { getSite } from '../content/store.js';
 
 export function Contact(lang) {
   const site = getSite();
-  const socials = getSocials();
   const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
 
   return `
@@ -18,47 +15,28 @@ export function Contact(lang) {
           <h2 class="contact__title" data-light-words>${t('contact.title')}</h2>
         </div>
 
-        <div class="carousel-head contact__cards-head reveal">
-          <span class="visually-hidden">${t('contact.eyebrow')}</span>
-          ${CarouselNav('contact-cards-track', t('contact.prev'), t('contact.next'))}
-        </div>
-        <div class="carousel-track contact__cards" id="contact-cards-track" tabindex="0" role="region" aria-label="${t('contact.eyebrow')}">
+        <div class="contact__cards reveal">
           <a class="contact-card" href="${getWhatsAppUrl(lang)}" target="_blank" rel="noopener">
             <span class="contact-card__icon contact-card__icon--whatsapp">${icon('whatsapp')}</span>
             <span class="contact-card__label mono">${t('contact.whatsapp')}</span>
-            <span class="contact-card__value">${site.phone}</span>
+            <span class="contact-card__value"><bdi dir="ltr">${site.phone}</bdi></span>
           </a>
           <a class="contact-card" href="mailto:${site.email}">
             <span class="contact-card__icon">${icon('email')}</span>
             <span class="contact-card__label mono">${t('contact.email')}</span>
-            <span class="contact-card__value">${site.email}</span>
+            <span class="contact-card__value"><bdi dir="ltr">${site.email}</bdi></span>
           </a>
           <a class="contact-card" href="${telHref}">
             <span class="contact-card__icon">${icon('phone')}</span>
             <span class="contact-card__label mono">${t('contact.phone')}</span>
-            <span class="contact-card__value">${site.phone}</span>
+            <span class="contact-card__value"><bdi dir="ltr">${site.phone}</bdi></span>
           </a>
         </div>
 
-        <div class="contact__socials reveal">
-          <h3 class="contact__socials-title mono">${t('contact.socialsTitle')}</h3>
-          <div class="contact__socials-row">
-            ${socials
-              .map(
-                (social) => `
-                  <a class="contact__social-link" href="${social.url}" target="_blank" rel="noopener" aria-label="${social.label}">
-                    ${icon(social.icon || social.id)}
-                  </a>
-                `
-              )
-              .join('')}
-          </div>
-        </div>
       </div>
     </section>
   `;
 }
 
-export function initContact() {
-  initCarousel('contact-cards-track');
-}
+// The social links live in the footer right below, so they are not repeated here.
+export function initContact() {}

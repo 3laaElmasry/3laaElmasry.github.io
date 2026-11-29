@@ -80,3 +80,8 @@ html[lang='ar'] .about__meta-title {
     aspect-ratio: 4 / 5;
   }
 }
+
+/* less dead space before the closing contact section */
+.about {
+  padding-block-end: var(--space-8);
+}

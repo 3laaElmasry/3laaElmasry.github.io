@@ -1,17 +1,13 @@
 import { t } from '../i18n/index.js';
 import { stats } from '../data/stats.js';
-import { CarouselNav } from './CarouselNav.js';
-import { initCarousel } from '../utils/carousel.js';
 
-export function StatsStrip(lang) {
+// One slim band of four numbers under the hero. All four fit on one row at every width,
+// so it is a plain row, not a carousel (owner, 2026-11-29: it took too much of the screen).
+export function StatsStrip() {
   return `
     <section class="stats" aria-label="${t('stats.sectionLabel')}">
       <div class="container">
-        <div class="carousel-head stats__head reveal">
-          <span class="visually-hidden">${t('stats.sectionLabel')}</span>
-          ${CarouselNav('stats-track', t('stats.prev'), t('stats.next'))}
-        </div>
-        <div class="carousel-track stats__grid" id="stats-track" tabindex="0" role="region" aria-label="${t('stats.sectionLabel')}">
+        <div class="stats__grid">
           ${stats
             .map(
               (stat) => `
@@ -28,6 +24,4 @@ export function StatsStrip(lang) {
   `;
 }
 
-export function initStatsStrip() {
-  initCarousel('stats-track');
-}
+export function initStatsStrip() {}

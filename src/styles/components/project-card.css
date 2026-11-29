@@ -124,12 +124,12 @@ html[lang='ar'] .project-card__metric--highlight {
   position: relative;
   display: flex;
   justify-content: center;
-  padding: var(--space-6) var(--space-5) 0;
+  padding: var(--space-5) var(--space-5) 0;
   background: radial-gradient(60% 55% at 50% 45%, rgba(180, 23, 185, 0.22), transparent 70%);
 }
 
 .project-card__media .phone {
-  width: min(62vw, 250px);
+  width: min(50vw, 210px);
 }
 
 @media (min-width: 768px) {

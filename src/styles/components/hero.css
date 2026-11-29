@@ -62,7 +62,7 @@ html[lang='ar'] .hero__headline {
   position: relative;
   justify-self: center;
   max-width: 400px;
-  width: min(100%, 76vw);
+  width: min(100%, 66vw);
 }
 
 .hero__glow {

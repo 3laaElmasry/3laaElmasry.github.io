@@ -153,3 +153,12 @@ Converted every remaining static grid into a carousel using the shared `utils/ca
 - **Project pages for dashboard-only projects:** a generic `work/index.html` (`noindex`, not in the sitemap) renders `?id=<id>` from the store; "View story" links to `/work/<id>/` only for ids built into the site (`__PROJECT_PAGES__`). The optional "Publish" button was skipped: it would need a GitHub token in the browser.
 - A new UI string `caseStudy.notFound` (EN + AR) for an unknown project id; no existing copy or number changed. `brandNames` in `src/data/stats.js` was removed (the marquee reads project names from the store).
 - Dashboard restyled with the black/magenta tokens; still English and left-to-right, `noindex`.
+
+## 2026-11-29 (afternoon) — Less space under the hero and at the end
+
+- Owner: the stats under the hero took too much height, and the end of the page wasted space.
+- Stats: 252px → 128px on desktop, 314px → 112px on phones. One row of four at every width (the numbers are short enough), so the carousel and its arrows went away. Smaller numbers, smaller labels.
+- Contact: 1124px placeholder → ~350px desktop / ~470px phones. Smaller title, cards as one row (desktop) or compact rows with the icon beside the text (phones), no carousel, no second row of social icons (the footer directly below has them). Phone numbers and email are wrapped in `<bdi dir="ltr">` so they don't flip in Arabic.
+- Footer: one slim line (socials on top on phones). The phone WhatsApp bar now hides over the footer too, so the footer no longer needs a tall bottom padding.
+- About: bottom padding trimmed so the gap before Contact is smaller.
+- Second pass the same afternoon (owner: the brand-name marquee is too big, save space wherever possible): marquee 114 → 54px; section padding 112/64 → 80/48px; section-head margin 48 → 32px; card phones on phones 250 → 210px; hero portrait on phones 76vw → 66vw; intro video 260 → 220px; featured card padding 32 → 24px. Whole page: desktop 9238 → 8839px, phones 12445 → 11189px (−10%). Nothing removed, only spacing and sizes.
