@@ -59,6 +59,7 @@ export const en = {
   caseStudy: {
     back: 'All work',
     next: 'Next project',
+    notFound: 'This project page was not found.',
     titleSuffix: 'Case study · Alaa Elmasry',
     moreShots: 'More from the store',
   },

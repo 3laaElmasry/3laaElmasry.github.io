@@ -8,8 +8,6 @@ You are building a personal portfolio website for **Alaa Elmasry**, a Shopify de
 
 The site is built and deployed at **https://3laaelmasry.github.io/** (repo: `3laaElmasry/3laaElmasry.github.io`). Phases 0–7 below are complete.
 
-> **⚠️ Not pushed yet (2026-11-29):** `origin/main` also has 3 commits from 2026-11-15 (white redesign + Supabase admin dashboard) that this folder never received; the owner keeps tonight's design and wants the admin dashboard back on top of it — see `HANDOFF.md` phases A and B.
-> the black/magenta redesign, the preloader, the new portrait, Ninja, the project pages and all the new animations are in the local folder `D:\Portfolio` but **not on GitHub yet**, so the live site still shows the old white version. See `HANDOFF.md` for the exact push steps and the cleanup to do first.
 
 This file is kept up to date as the **current** source of truth, not just the original brief — sections 3 and 4 in particular reflect owner-requested changes made after the initial launch (project order, the navbar logo, and which sections are carousels vs. static cards). `DECISIONS.md` has the full chronological history, including approaches that were tried and then reverted (e.g. a chat-interface redesign of the Work section, reverted back to cards because the owner didn't like it).
 
@@ -339,6 +337,16 @@ The owner picked these from a numbered list (S = structure, A = animation). All 
 - About now uses IMG_1216 (`src/assets/images/about/`), so it doesn't repeat the hero photo.
 
 ---
+
+## 4c. Admin dashboard (owner-requested, restored 2026-11-29)
+
+- **Where:** `https://3laaelmasry.github.io/admin.html` (`admin.html` + `src/admin/`, a second Vite entry, `noindex`, English and left-to-right, black/magenta tokens). It is the only place `@supabase/supabase-js` (pinned `2.119.0`) is loaded; `grep supabase dist/assets/main-*.js` must find nothing.
+- **What it edits:** projects (text in EN + AR, number or highlight, optional challenge/result, tags, featured, visible, order, and every image: full-height phone capture, desktop, mobile, second page, extra phone pages), skill groups, social links, and contact details. Services, process, stats, hero copy and the rest stay in code.
+- **Content store:** `src/content/store.js` (`getProjects()`, `getSkillGroups()`, `getSocials()`, `getSite()`, `refreshContent()`). Components read from it, never from `src/data/*` directly, for those four kinds of content. It starts from the browser cache (`alaa-portfolio-content-v2`) or the bundled `src/data/*.js`, then `src/content/remote.js` (plain `fetch`) refreshes from Supabase. The page re-renders only when the live content really differs (key order and null-vs-missing are ignored), and on the home page only after the preloader finishes. If Supabase is down or its tables are empty, the bundled content stays. Both entries (`src/main.js`, `src/project.js`) call `refreshContent()`.
+- **Images:** uploads go to the public `project-images` bucket and are stored as full URLs inside `projects.screenshots` (jsonb). `getProjectImage()` passes a URL through and resolves a bundled file name as before; `getCardImage()` picks the 720px twin only for bundled files. Phone captures should be about 600px wide and full page height (like `scripts/screenshot-mobile.mjs`).
+- **Project pages:** `/work/<id>/` pages are generated at build time from `src/data/projects.js`. A project added only in the dashboard has no such page, so `routes.js` links it to the generic `/work/?id=<id>` (`work/index.html`, `noindex`, rendered from the store). Vite's `define` (`__PROJECT_PAGES__`) tells `routes.js` which ids have a built page. To give a dashboard project its own indexable page, add it to `src/data/projects.js` too and rebuild. (No in-dashboard "Publish" button: triggering the workflow needs a GitHub token, which must not live in the browser.)
+- **Database:** `supabase/schema.sql` (tables, row-level security, storage, owner as admin, one featured project), `seed.sql` (generated, `on conflict do nothing`), `setup.sql` (schema + seed), `migrations/2026-11-29-phone-first.sql`, and `migrations/2026-11-29-sync-content.sql` (overwrites the six bundled projects, removes `fakhmestaa`). `npm run build-seed` regenerates seed + setup; `npm run build-sync` also regenerates the sync migration. Public read, writes only for users in `public.admins`; only the publishable key is in the repo.
+- **To add a project:** dashboard → Projects → New project, fill the fields, upload the phone capture, Save. It shows on the site on the next load.
 
 ## 5. Hero image: find it and crop it
 

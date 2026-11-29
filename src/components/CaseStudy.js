@@ -1,8 +1,8 @@
 import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { homeUrl, projectUrl } from '../utils/routes.js';
-import { getProjectImage } from '../utils/images.js';
-import { projects } from '../data/projects.js';
+import { getCardImage } from '../utils/images.js';
+import { getProjects } from '../content/store.js';
 import { BrowserFrame } from './BrowserFrame.js';
 import { PhoneFrame } from './PhoneFrame.js';
 import { ProjectMetric } from './ProjectMetric.js';
@@ -41,15 +41,16 @@ function moreShots(project) {
 }
 
 function nextProject(project, lang) {
+  const projects = getProjects();
   const i = projects.findIndex((p) => p.id === project.id);
   const next = projects[(i + 1) % projects.length];
-  const shot = getProjectImage(next.screenshots.desktop.replace(/\.webp$/, '-720.webp')) || getProjectImage(next.screenshots.desktop);
+  const shot = getCardImage(next.screenshots?.desktop);
   return `
     <nav class="container case__next" aria-label="${t('caseStudy.next')}">
       <a class="case__next-link" href="${projectUrl(next.id)}">
         <span class="case__next-label mono">${t('caseStudy.next')}</span>
         <span class="case__next-name">${next.name} ${icon('arrowRight')}</span>
-        <span class="case__next-meta">${next.metric ? `${next.metric.value} ${next.metric.label[lang]}` : next.highlight[lang]}</span>
+        <span class="case__next-meta">${next.metric ? `${next.metric.value} ${next.metric.label[lang]}` : next.highlight?.[lang] || ''}</span>
         ${shot ? `<img class="case__next-shot" src="${shot}" alt="" loading="lazy" decoding="async" width="720" height="450" />` : ''}
       </a>
     </nav>`;

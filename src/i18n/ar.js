@@ -59,6 +59,7 @@ export const ar = {
   caseStudy: {
     back: 'كل الشغل',
     next: 'المشروع اللي بعده',
+    notFound: 'صفحة المشروع ده مش موجودة.',
     titleSuffix: 'دراسة حالة · علاء المصري',
     moreShots: 'صور تانية من المتجر',
   },

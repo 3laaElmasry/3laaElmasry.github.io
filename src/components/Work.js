@@ -1,9 +1,10 @@
 import { t } from '../i18n/index.js';
-import { projects } from '../data/projects.js';
+import { getProjects } from '../content/store.js';
 import { FeaturedProject } from './FeaturedProject.js';
 import { ProjectCard } from './ProjectCard.js';
 
 export function Work(lang) {
+  const projects = getProjects();
   const featured = projects.find((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
 

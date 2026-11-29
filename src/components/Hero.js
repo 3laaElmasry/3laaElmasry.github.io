@@ -2,6 +2,7 @@ import { t } from '../i18n/index.js';
 import { getWhatsAppUrl } from '../utils/whatsapp.js';
 import { icon } from '../utils/icons.js';
 import { qs, qsa } from '../utils/dom.js';
+import { getProjects } from '../content/store.js';
 import { onPreloaded, reducedMotion } from '../utils/preloaded.js';
 
 // Cutout of Alaa's own photo (IMG_0620); the preloader flies the same image into this spot.
@@ -82,7 +83,7 @@ export function Hero(lang) {
             </a>
           </div>
           <div class="chip-row hero__chips reveal" data-reveal-delay="320">
-            ${QUICK_CHIPS.map(
+            ${QUICK_CHIPS.filter((chip) => getProjects().some((p) => p.id === chip.projectId)).map(
               (chip) =>
                 `<button type="button" class="chip chip--quick" data-scroll-project="${chip.projectId}">${t(chip.key)}</button>`
             ).join('')}

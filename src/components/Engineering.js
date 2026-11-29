@@ -50,7 +50,7 @@ export function Engineering(lang) {
             ${CarouselNav('skills-track', t('engineering.skills.prev'), t('engineering.skills.next'))}
           </div>
           <div class="carousel-track skills-groups" id="skills-track" tabindex="0" role="region" aria-label="${t('engineering.skills.title')}">
-            ${SkillsGroups()}
+            ${SkillsGroups(lang)}
           </div>
         </div>
 

@@ -1,12 +1,13 @@
 import { t } from '../i18n/index.js';
 import { icon } from '../utils/icons.js';
 import { getWhatsAppUrl } from '../utils/whatsapp.js';
-import { site } from '../data/site.js';
-import { socials } from '../data/socials.js';
+import { getSite, getSocials } from '../content/store.js';
 import { CarouselNav } from './CarouselNav.js';
 import { initCarousel } from '../utils/carousel.js';
 
 export function Contact(lang) {
+  const site = getSite();
+  const socials = getSocials();
   const telHref = `tel:${site.phone.replace(/\s+/g, '')}`;
 
   return `
@@ -46,7 +47,7 @@ export function Contact(lang) {
               .map(
                 (social) => `
                   <a class="contact__social-link" href="${social.url}" target="_blank" rel="noopener" aria-label="${social.label}">
-                    ${icon(social.id)}
+                    ${icon(social.icon || social.id)}
                   </a>
                 `
               )

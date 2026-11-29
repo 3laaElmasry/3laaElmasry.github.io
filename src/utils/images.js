@@ -9,12 +9,24 @@ for (const path in modules) {
   imageMap[filename] = modules[path];
 }
 
+// A bundled file name resolves through the glob above; an uploaded image is already a full URL.
+const isRemote = (value) => /^https?:\/\//.test(value || '');
+
 export function getProjectImage(filename) {
+  if (isRemote(filename)) return filename;
   return imageMap[filename] || '';
+}
+
+// The small (720px) twin of a desktop capture when one is bundled, else the full image.
+export function getCardImage(filename) {
+  if (!filename) return '';
+  if (isRemote(filename)) return filename;
+  return imageMap[filename.replace(/\.webp$/, '-720.webp')] || imageMap[filename] || '';
 }
 
 // Desktop captures have a 720px-wide twin (scripts/make-card-images.mjs) for cards.
 export function getProjectSrcset(filename) {
+  if (!filename || isRemote(filename)) return '';
   const full = imageMap[filename];
   const small = imageMap[filename.replace(/\.webp$/, '-720.webp')];
   if (!full) return '';

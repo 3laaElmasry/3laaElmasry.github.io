@@ -4,5 +4,3 @@ export const stats = [
   { id: 'sales', value: 5, suffix: 'x', labelKey: 'stats.sales' },
   { id: 'delivery', value: 83, suffix: '%', labelKey: 'stats.delivery' },
 ];
-
-export const brandNames = ['Al Mosaad × EMTOP', 'Alrajhi Industry', 'Ninja', 'Bahary', 'Rull Clothes', 'Naila'];

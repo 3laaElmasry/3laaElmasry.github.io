@@ -4,6 +4,8 @@ import { renderApp } from './app.js';
 import { runPreloader } from './components/Preloader.js';
 import { initCursorLight } from './utils/cursorLight.js';
 import { swapLanguage } from './utils/langSwap.js';
+import { onPreloaded } from './utils/preloaded.js';
+import { refreshContent } from './content/store.js';
 
 applyDocumentLang(getLang());
 renderApp(getLang());
@@ -16,3 +18,9 @@ onLangChange((lang) =>
     renderApp(lang);
   })
 );
+
+// Pull the live content from Supabase. Only when it differs from what is on screen does the
+// page re-render, and only after the preloader has handed the hero over, so its fly-in is not cut.
+refreshContent().then((changed) => {
+  if (changed) onPreloaded(() => swapLanguage(() => renderApp(getLang())));
+});
