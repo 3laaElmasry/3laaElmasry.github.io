@@ -481,7 +481,7 @@ Black ground, near-white ink, and ONE accent measured from the wall behind Alaa 
 │   └── screenshot-themes.mjs    # captures Shopify Theme Store demo screenshots for Services
 ├── public/
 │   ├── favicon.svg
-│   ├── og-image.jpg             # 1200×630, name + title + portrait
+│   ├── og/                      # 1200×630 link previews: home.jpg + <project-id>.jpg (npm run og)
 │   ├── robots.txt
 │   └── sitemap.xml
 └── src/
@@ -626,7 +626,7 @@ Load `web-design-guidelines` and audit + fix:
 - SEO:
   - title "Alaa Elmasry — Shopify Developer & CRO Specialist"
   - meta description
-  - Open Graph + Twitter card with `og-image.jpg`
+  - Open Graph + Twitter card with `og/home.jpg` (project pages: `og/<id>.jpg`; regenerate with `npm run og`)
   - JSON-LD `Person` (name "Alaa Elmasry", alternateName "علاء المصري", jobTitle, sameAs socials incl. GitHub, email, alumniOf Benha University)
   - canonical
 - `npm run build` must succeed with zero errors. Run `npx vite preview` and take Playwright screenshots of the full page in EN and AR (desktop + mobile), then review them yourself and fix anything off.

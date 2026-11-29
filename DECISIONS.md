@@ -162,3 +162,11 @@ Converted every remaining static grid into a carousel using the shared `utils/ca
 - Footer: one slim line (socials on top on phones). The phone WhatsApp bar now hides over the footer too, so the footer no longer needs a tall bottom padding.
 - About: bottom padding trimmed so the gap before Contact is smaller.
 - Second pass the same afternoon (owner: the brand-name marquee is too big, save space wherever possible): marquee 114 → 54px; section padding 112/64 → 80/48px; section-head margin 48 → 32px; card phones on phones 250 → 210px; hero portrait on phones 76vw → 66vw; intro video 260 → 220px; featured card padding 32 → 24px. Whole page: desktop 9238 → 8839px, phones 12445 → 11189px (−10%). Nothing removed, only spacing and sizes.
+
+## 2026-11-29 — New link-preview (Open Graph) images
+
+Owner: when he sends the portfolio link, the preview card still shows the old white design.
+- New `scripts/make-og-images.mjs` (`npm run og`) renders 1200×630 JPGs with Playwright into `public/og/`: `home.jpg` (cutout portrait, name, title, 30+ / 5x / 83%, black + #B417B9) and one per project (`<id>.jpg`: the store inside a phone, name, metric or highlight).
+- `index.html` and the generated `work/<id>/index.html` pages point to them (with width/height/alt); `work/index.html` uses `home.jpg`.
+- New file paths on purpose: WhatsApp / Facebook / LinkedIn cache previews by image URL, so a new URL forces a fresh fetch for new shares. Old `public/og-image.jpg` is no longer referenced (kept, harmless).
+- Re-run `npm run og` after changing a project's screenshot, metric or the portrait.

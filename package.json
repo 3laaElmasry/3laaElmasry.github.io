@@ -14,7 +14,8 @@
     "pages": "node scripts/gen-project-pages.mjs",
     "card-images": "node scripts/make-card-images.mjs",
     "build-seed": "node scripts/build-seed.mjs",
-    "build-sync": "node scripts/build-seed.mjs --sync"
+    "build-sync": "node scripts/build-seed.mjs --sync",
+    "og": "node scripts/make-og-images.mjs"
   },
   "devDependencies": {
     "playwright": "^1.47.0",
