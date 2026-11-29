@@ -2,8 +2,6 @@ import { t } from '../i18n/index.js';
 import { projects } from '../data/projects.js';
 import { FeaturedProject } from './FeaturedProject.js';
 import { ProjectCard } from './ProjectCard.js';
-import { openProjectModal } from './ProjectModal.js';
-import { qs } from '../utils/dom.js';
 
 export function Work(lang) {
   const featured = projects.find((p) => p.featured);
@@ -24,14 +22,4 @@ export function Work(lang) {
       </div>
     </section>
   `;
-}
-
-export function initWork(lang) {
-  const work = qs('#work');
-  work?.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-open-story]');
-    if (!trigger) return;
-    const project = projects.find((p) => p.id === trigger.dataset.openStory);
-    if (project) openProjectModal(project, lang);
-  });
 }

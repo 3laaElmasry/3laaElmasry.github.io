@@ -15,19 +15,22 @@ export const ar = {
     menuOpen: 'افتح القائمة',
     menuClose: 'اقفل القائمة',
   },
+  preloader: {
+    label: "جاري تحميل بورتفوليو علاء المصري",
+  },
   hero: {
     availability: 'متاح لمشاريع جديدة',
     headline: 'ببني متاجر Shopify بتبيع… مش بس شكلها حلو.',
     sub: 'متاجر مبرمجة مخصوص ومبنية على الكونفرجن، لبراندات في مصر والسعودية والخليج.',
     ctaPrimary: 'ابدأ مشروعك على واتساب',
     ctaSecondary: 'شوف شغلي',
-    badgeBrands: '+20 براند',
+    badgeBrands: '+30 براند',
     badgeSatisfaction: '99% رضا العملاء',
     heroAlt: 'علاء المصري',
   },
   quickChips: {
     rull: '×5 Rull Clothes',
-    orders: '+1000 أوردر',
+    delivery: 'تسليم 83%',
     speed: 'اتبنى في 3 أيام',
   },
   stats: {
@@ -37,7 +40,7 @@ export const ar = {
     brands: 'براند اتبنى',
     followers: 'متابع',
     sales: 'زيادة في المبيعات',
-    orders: 'أوردر اتنفذ',
+    delivery: 'نسبة التسليم (Ninja)',
   },
   marquee: {
     label: 'البراندات اللي اشتغلت معاها',
@@ -48,8 +51,16 @@ export const ar = {
     subtitle: 'براندات حقيقية. أرقام حقيقية.',
     visitStore: 'زور المتجر',
     viewStory: 'شوف القصة',
+    ctaLine: 'عايز نتيجة زي دي لمتجرك؟',
+    ctaAction: 'كلّمني على واتساب',
     desktopLabel: 'ديسكتوب',
     mobileLabel: 'موبايل',
+  },
+  caseStudy: {
+    back: 'كل الشغل',
+    next: 'المشروع اللي بعده',
+    titleSuffix: 'دراسة حالة · علاء المصري',
+    moreShots: 'صور تانية من المتجر',
   },
   modal: {
     challenge: 'التحدي',
@@ -65,10 +76,16 @@ export const ar = {
     prev: 'الخدمة السابقة',
     next: 'الخدمة التالية',
     themeImageAlt: 'مثال لواجهة متجر Shopify',
+    designToThemeAlt: 'ديزاين صفحة على الشمال بيتحول لكود ثيم Shopify على اليمين',
     items: {
       build: {
         title: 'بناء متجر Shopify من الصفر',
         description: 'متجر مبني مخصوص على براندك وعميلك، مش تمبلت جاهز.',
+      },
+      theme: {
+        title: 'تصميم ثيم Shopify من الصفر',
+        description:
+          'بصمم شكل متجرك من ورقة بيضا على مقاس براندك، وبحوّل الديزاين ده لثيم Shopify كامل. ثيم بتاعك لوحدك، مش تمبلت أي حد يشتريه.',
       },
       redesign: {
         title: 'ريديزاين للمتجر',
@@ -109,10 +126,16 @@ export const ar = {
       },
     },
   },
+  intro: {
+    title: 'اتعرّف عليّا',
+    subtitle: 'دقيقة عن الـ Conversion Rate، الرقم اللي مفيش حد يضمنهولك. من فيديوهاتي.',
+    play: 'شغّل الفيديو',
+  },
   engineering: {
     eyebrow: 'الخلفية الهندسية',
     title: 'مهندس برمجيات قبل ما أكون مطوّر Shopify.',
     subtitle: 'ليه متاجري أسرع وأنضف من التمبلتس المليانة تطبيقات.',
+    more: 'الأدوات والمشاريع الجانبية',
     proof: {
       prev: 'الإثبات السابق',
       next: 'الإثبات الجاي',
@@ -176,7 +199,7 @@ export const ar = {
         { year: '2024', text: 'اشتغلت Back-End Developer في Weja، منصة e-commerce.' },
         { year: 'رفض', text: 'الشركات رفضتني علشان لسه طالب، فقررت أشتغل فريلانس ولقيت Shopify.' },
         { year: 'أقل من 5 شهور', text: '+20 براند في مصر والسعودية والخليج، برضا عملاء 99%.' },
-        { year: 'دلوقتي', text: 'بابني متاجر Shopify بتحول، ولسه بكمل دراستي لحد 2027.' },
+        { year: 'دلوقتي', text: 'أكتر من 30 براند لحد دلوقتي، ولسه ببني متاجر Shopify بتحوّل وبكمل دراستي لحد 2027.' },
       ],
     },
   },

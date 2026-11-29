@@ -9,7 +9,10 @@
     "preview": "vite preview",
     "crop-hero": "node scripts/crop-hero.mjs",
     "screenshot-projects": "node scripts/screenshot-projects.mjs",
-    "screenshot-themes": "node scripts/screenshot-themes.mjs"
+    "screenshot-themes": "node scripts/screenshot-themes.mjs",
+    "prebuild": "node scripts/gen-project-pages.mjs",
+    "pages": "node scripts/gen-project-pages.mjs",
+    "card-images": "node scripts/make-card-images.mjs"
   },
   "devDependencies": {
     "vite": "^5.4.0",

@@ -15,19 +15,22 @@ export const en = {
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
   },
+  preloader: {
+    label: "Loading Alaa Elmasry's portfolio",
+  },
   hero: {
     availability: 'Available for new projects',
     headline: 'I build Shopify stores that sell.',
     sub: 'Custom-coded, conversion-focused stores for brands across Egypt, Saudi Arabia & the Gulf.',
     ctaPrimary: 'Start your project on WhatsApp',
     ctaSecondary: 'See my work',
-    badgeBrands: '20+ Brands',
+    badgeBrands: '30+ Brands',
     badgeSatisfaction: '99% Satisfaction',
     heroAlt: 'Alaa Elmasry',
   },
   quickChips: {
     rull: '×5 Rull Clothes',
-    orders: '1000+ orders',
+    delivery: '83% delivery rate',
     speed: 'Built in 3 days',
   },
   stats: {
@@ -37,7 +40,7 @@ export const en = {
     brands: 'Brands built',
     followers: 'Followers',
     sales: 'Sales growth',
-    orders: 'Orders delivered',
+    delivery: 'Delivery rate (Ninja)',
   },
   marquee: {
     label: 'Brands I’ve built for',
@@ -50,6 +53,14 @@ export const en = {
     viewStory: 'View story',
     desktopLabel: 'Desktop',
     mobileLabel: 'Mobile',
+    ctaLine: 'Want results like this for your store?',
+    ctaAction: 'Talk to me on WhatsApp',
+  },
+  caseStudy: {
+    back: 'All work',
+    next: 'Next project',
+    titleSuffix: 'Case study · Alaa Elmasry',
+    moreShots: 'More from the store',
   },
   modal: {
     challenge: 'The challenge',
@@ -65,11 +76,17 @@ export const en = {
     prev: 'Previous services',
     next: 'Next services',
     themeImageAlt: 'Example Shopify theme storefront',
+    designToThemeAlt: 'A page design on the left becoming Shopify theme code on the right',
     items: {
       build: {
         title: 'Custom Shopify Store Build',
         description:
           'Built from scratch around your brand and your customers — not a generic template.',
+      },
+      theme: {
+        title: 'Theme Design from Scratch',
+        description:
+          'I design your store from a blank page around your brand, then code that design into a complete Shopify theme. It is yours alone, not a template anyone can buy.',
       },
       redesign: {
         title: 'Redesign & Rebrand',
@@ -110,10 +127,16 @@ export const en = {
       },
     },
   },
+  intro: {
+    title: 'Meet Alaa',
+    subtitle: 'One minute on conversion rate, the number nobody can promise you. From my channel, in Arabic.',
+    play: 'Play the video',
+  },
   engineering: {
     eyebrow: 'Engineering Edge',
     title: 'Engineer first. Shopify developer second.',
     subtitle: 'Why my stores are faster and cleaner than app-stacked templates.',
+    more: 'Tech stack & side projects',
     proof: {
       prev: 'Previous proof point',
       next: 'Next proof point',
@@ -180,7 +203,7 @@ export const en = {
           text: 'Companies turned me down for being a student, so I went freelance and found Shopify.',
         },
         { year: '< 5 months', text: '20+ brands across Egypt, Saudi Arabia & the Gulf, at 99% satisfaction.' },
-        { year: 'Now', text: 'Building conversion-focused Shopify stores while finishing my degree in 2027.' },
+        { year: 'Now', text: '30+ brands so far, still building conversion-focused Shopify stores while finishing my degree in 2027.' },
       ],
     },
   },

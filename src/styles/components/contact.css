@@ -1,6 +1,7 @@
 .contact__title {
-  font-size: var(--fs-h2);
-  max-width: 22ch;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 400;
+  max-width: 18ch;
   margin-block-end: var(--space-7);
 }
 
@@ -111,4 +112,17 @@ html[lang='ar'] .contact__socials-title {
 .contact__social-link:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* A5 — the closing line lights up word by word as it scrolls into place */
+[data-light-words] .lw {
+  color: var(--ink-3);
+  opacity: 0.35;
+  transition: opacity 280ms var(--ease), color 280ms var(--ease);
+}
+
+[data-light-words] .lw.is-lit,
+[data-light-words].is-static .lw {
+  color: var(--ink);
+  opacity: 1;
 }

@@ -15,4 +15,8 @@ export const site = {
     en: "Hi Alaa, I saw your portfolio and I'd like to talk about a Shopify project",
     ar: 'أهلاً علاء، شفت البورتفوليو بتاعك وعايز أتكلم معاك عن مشروع Shopify',
   },
+  whatsappProjectSuffix: {
+    en: ' (something like {name})',
+    ar: ' (حاجة زي {name})',
+  },
 };

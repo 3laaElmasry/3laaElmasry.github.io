@@ -14,7 +14,7 @@ export function Contact(lang) {
       <div class="container">
         <div class="section-head reveal">
           <span class="section-head__eyebrow mono">${t('contact.eyebrow')}</span>
-          <h2 class="contact__title">${t('contact.title')}</h2>
+          <h2 class="contact__title" data-light-words>${t('contact.title')}</h2>
         </div>
 
         <div class="carousel-head contact__cards-head reveal">

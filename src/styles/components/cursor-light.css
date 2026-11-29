@@ -1,0 +1,30 @@
+/* A6 — magenta light that follows the pointer behind the content (utils/cursorLight.js). */
+.cursor-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(180, 23, 185, 0.16), rgba(114, 0, 121, 0.06) 55%, transparent 72%);
+  will-change: transform;
+}
+
+.cursor-light--drift {
+  animation: light-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes light-drift {
+  0% { transform: translate3d(20vw, 20vh, 0); }
+  50% { transform: translate3d(70vw, 55vh, 0); }
+  100% { transform: translate3d(35vw, 85vh, 0); }
+}
+
+/* keep page content above the light */
+#app {
+  position: relative;
+  z-index: 1;
+}

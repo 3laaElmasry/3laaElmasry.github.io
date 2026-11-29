@@ -1,12 +1,18 @@
 import './styles/main.css';
-import { getLang, onLangChange } from './i18n/index.js';
+import { getLang, onLangChange, applyDocumentLang } from './i18n/index.js';
 import { renderApp } from './app.js';
+import { runPreloader } from './components/Preloader.js';
+import { initCursorLight } from './utils/cursorLight.js';
+import { swapLanguage } from './utils/langSwap.js';
 
-document.documentElement.lang = getLang();
-document.documentElement.dir = getLang() === 'ar' ? 'rtl' : 'ltr';
-
+applyDocumentLang(getLang());
 renderApp(getLang());
+runPreloader(getLang());
+initCursorLight();
 
-onLangChange((lang) => {
-  renderApp(lang);
-});
+onLangChange((lang) =>
+  swapLanguage(() => {
+    applyDocumentLang(lang);
+    renderApp(lang);
+  })
+);

@@ -25,10 +25,15 @@
 }
 
 .engineering__proof-value {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-  color: var(--accent);
-  font-weight: 700;
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  line-height: 1.1;
+  font-family: var(--font-numeric);
+  font-weight: 400;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .engineering__proof-label {
@@ -138,4 +143,39 @@ html[lang='ar'] .skills-groups__label {
 .engineering__devsubtitle {
   color: var(--ink-2);
   font-size: var(--fs-small);
+}
+
+/* S5 — skills and side projects fold away so the section reads in one glance */
+.engineering__more {
+  margin-block-start: var(--space-6);
+  border-block-start: 1px solid var(--line);
+}
+
+.engineering__more-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  color: var(--ink);
+}
+
+.engineering__more-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.engineering__more-toggle::after {
+  content: '+';
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  color: var(--accent-light);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.engineering__more[open] .engineering__more-toggle::after {
+  transform: rotate(45deg);
 }

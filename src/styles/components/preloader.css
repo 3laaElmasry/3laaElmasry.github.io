@@ -1,0 +1,110 @@
+/* First-load preloader: Alaa's cutout over the magenta of his video wall, a bar that
+   fills in 1.5s, then the photo flies down into the hero (Preloader.js). */
+.preloader {
+  --preload-duration: 1500ms;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  background: var(--bg);
+  transition: background-color 700ms var(--ease);
+}
+
+.preloader__stage {
+  position: relative;
+  width: min(62vw, 300px);
+}
+
+.preloader__glow {
+  position: absolute;
+  inset: -18% -30% 0;
+  background: radial-gradient(closest-side, var(--accent) 0%, var(--accent-deep) 48%, transparent 78%);
+  filter: blur(40px);
+  opacity: 0.75;
+  transition: opacity 500ms var(--ease);
+}
+
+.preloader__portrait {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: center;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+}
+
+.preloader__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  color: var(--ink);
+  margin-block-start: calc(var(--space-4) * -1);
+  transition: opacity 300ms var(--ease);
+}
+
+.preloader__bar {
+  width: min(60vw, 240px);
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+  overflow: hidden;
+  transition: opacity 300ms var(--ease);
+}
+
+.preloader__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.preloader.is-running .preloader__fill {
+  width: 100%;
+  transition: width var(--preload-duration) cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+/* the ground clears while the photo is in flight, so the hero shows through */
+.preloader.is-leaving {
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.preloader.is-leaving .preloader__glow,
+.preloader.is-leaving .preloader__name,
+.preloader.is-leaving .preloader__bar {
+  opacity: 0;
+}
+
+/* while the preloader is up: no scrolling, and the hero waits for the photo to land */
+html.is-preloading {
+  overflow: hidden;
+}
+
+html.is-preloading .hero__portrait,
+html.is-preloading .hero__badge,
+html.is-preloading .hero .reveal {
+  opacity: 0 !important;
+}
+
+html.is-preloading .hero__word,
+html.is-preloading .hero__portrait-wrap picture {
+  animation-play-state: paused;
+}
+
+html.is-preloading .hero__glow {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader,
+  .preloader__glow,
+  .preloader.is-running .preloader__fill {
+    transition: none;
+  }
+}

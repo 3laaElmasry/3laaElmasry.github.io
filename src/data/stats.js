@@ -1,8 +1,8 @@
 export const stats = [
-  { id: 'brands', value: 20, suffix: '+', labelKey: 'stats.brands' },
+  { id: 'brands', value: 30, suffix: '+', labelKey: 'stats.brands' },
   { id: 'followers', value: 20, suffix: 'K+', labelKey: 'stats.followers' },
   { id: 'sales', value: 5, suffix: 'x', labelKey: 'stats.sales' },
-  { id: 'orders', value: 1000, suffix: '+', labelKey: 'stats.orders' },
+  { id: 'delivery', value: 83, suffix: '%', labelKey: 'stats.delivery' },
 ];
 
-export const brandNames = ['Rull Clothes', 'Fakhmestaa', 'Naila', 'Al Mosaad × EMTOP', 'Alrajhi Industry'];
+export const brandNames = ['Al Mosaad × EMTOP', 'Alrajhi Industry', 'Ninja', 'Bahary', 'Rull Clothes', 'Naila'];

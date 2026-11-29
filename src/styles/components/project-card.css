@@ -12,8 +12,8 @@
 .project-card:hover,
 .project-card:focus-within {
   transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card);
 }
 
 .project-card--highlight {
@@ -30,6 +30,7 @@
 
 .project-card__category {
   font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
   color: var(--ink-3);
 }
 
@@ -38,16 +39,37 @@
 }
 
 .project-card__metric {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  color: var(--accent);
-  font-weight: 700;
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--accent-light);
+}
+
+.project-card__metric-value {
+  font-size: clamp(2rem, 3.4vw, 2.7rem);
+  line-height: 1.1;
+  margin-inline-end: var(--space-1);
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-numeric);
+  font-weight: 400;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .project-card__metric--highlight {
-  font-size: var(--fs-small);
-  font-family: var(--font-mono);
-  text-transform: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  color: var(--accent-light);
+}
+
+html[lang='ar'] .project-card__metric--highlight {
+  font-style: normal;
 }
 
 .project-card__oneliner {
@@ -73,8 +95,10 @@
   align-items: center;
   gap: var(--space-2);
   font-size: var(--fs-small);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
+  border-block-end: 1px solid var(--line-strong);
+  padding-block-end: 2px;
 }
 
 .project-card__link svg {
@@ -88,4 +112,80 @@
 
 .project-card__link--story {
   color: var(--ink-2);
+}
+
+/* One project per row: phone on one side, the story on the other (alternating on desktop). */
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-card__media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-6) var(--space-5) 0;
+  background: radial-gradient(60% 55% at 50% 45%, rgba(180, 23, 185, 0.22), transparent 70%);
+}
+
+.project-card__media .phone {
+  width: min(62vw, 250px);
+}
+
+@media (min-width: 768px) {
+  .project-card {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .project-card__media {
+    padding: var(--space-6);
+    align-self: stretch;
+    align-items: center;
+  }
+
+  .project-card__media .phone {
+    width: 100%;
+    max-width: 240px;
+  }
+
+  .project-card__body {
+    padding: var(--space-6) var(--space-6) var(--space-6) var(--space-2);
+  }
+
+  /* every other card puts the phone on the far side */
+  .work__grid > .project-card:nth-child(even) .project-card__media {
+    order: 2;
+  }
+
+  .work__grid > .project-card:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  }
+
+  .work__grid > .project-card:nth-child(even) .project-card__body {
+    padding: var(--space-6) var(--space-2) var(--space-6) var(--space-6);
+  }
+}
+
+/* A3 — the arrow in "39% → 83%" draws between the two numbers */
+.mc-arrow {
+  display: inline-block;
+  margin-inline: 0.15em;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 450ms var(--ease);
+}
+
+.mc-arrow.is-drawn {
+  transform: none;
+}
+
+.mc-num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-arrow {
+    transition: none;
+  }
 }

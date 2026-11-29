@@ -1,0 +1,41 @@
+/* S7 — on phones a WhatsApp bar replaces the round button; it slides up after the hero. */
+.mobile-cta {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .whatsapp-fab {
+    display: none;
+  }
+
+  .mobile-cta {
+    display: block;
+    position: fixed;
+    z-index: 95;
+    inset-inline: var(--space-3);
+    bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+    transform: translateY(160%);
+    transition: transform 450ms var(--ease);
+  }
+
+  .mobile-cta.is-visible {
+    transform: none;
+  }
+
+  .mobile-cta__btn {
+    width: 100%;
+    justify-content: center;
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.9);
+  }
+
+  /* room so the bar never covers the end of the page */
+  .footer {
+    padding-block-end: calc(var(--space-9) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-cta {
+    transition: none;
+  }
+}

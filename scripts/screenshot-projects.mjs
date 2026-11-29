@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, existsSync } from "node:fs";
 import path from "node:path";
 
 const OUT_DIR = path.resolve("src/assets/images/projects");
@@ -25,12 +25,6 @@ const TARGETS = [
     category: "Fashion",
   },
   {
-    slug: "fakhmestaa",
-    url: "https://fakhmestaa.com/",
-    name: "Fakhmestaa",
-    category: "Footwear",
-  },
-  {
     slug: "naila",
     url: "https://naila-eg.com",
     name: "Naila",
@@ -41,6 +35,18 @@ const TARGETS = [
     url: "https://almosad-emtop.com/",
     name: "Al Mosaad x EMTOP",
     category: "Power Tools",
+  },
+  {
+    slug: "ninja",
+    url: "https://ninjawear-store.myshopify.com/",
+    name: "Ninja",
+    category: "Streetwear",
+  },
+  {
+    slug: "bahary",
+    url: "https://bahary.shop",
+    name: "Bahary",
+    category: "UAE brand",
   },
   {
     slug: "alrajhi",
@@ -178,6 +184,8 @@ async function captureOne(browser, target) {
       .extract({ left: 0, top: 0, width: meta.width, height: cappedHeight })
       .webp({ quality: 80 })
       .toFile(path.join(OUT_DIR, `${slug}-desktop.webp`));
+  } else if (existsSync(path.join(OUT_DIR, `${slug}-desktop.webp`))) {
+    fallbacks.push(`${slug}-desktop: site failed, kept the previous screenshot`);
   } else {
     await makePlaceholder(
       path.join(OUT_DIR, `${slug}-desktop.webp`),
@@ -194,6 +202,8 @@ async function captureOne(browser, target) {
     await sharp(mobileBuffer)
       .webp({ quality: 80 })
       .toFile(path.join(OUT_DIR, `${slug}-mobile.webp`));
+  } else if (existsSync(path.join(OUT_DIR, `${slug}-mobile.webp`))) {
+    fallbacks.push(`${slug}-mobile: site failed, kept the previous screenshot`);
   } else {
     await makePlaceholder(
       path.join(OUT_DIR, `${slug}-mobile.webp`),
@@ -238,7 +248,9 @@ async function makePlaceholder(outPath, width, height, name, category) {
 }
 
 const browser = await chromium.launch();
-for (const target of TARGETS) {
+// optional filter: node scripts/screenshot-projects.mjs ninja naila
+const only = process.argv.slice(2);
+for (const target of TARGETS.filter((t) => !only.length || only.includes(t.slug))) {
   await captureOne(browser, target);
 }
 await browser.close();

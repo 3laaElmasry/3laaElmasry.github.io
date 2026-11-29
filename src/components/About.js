@@ -1,10 +1,13 @@
 import { t } from '../i18n/index.js';
-import { Timeline } from './Timeline.js';
+import { Timeline, TimelineRail } from './Timeline.js';
+import { IntroVideo } from './IntroVideo.js';
 import { CarouselNav } from './CarouselNav.js';
 import { initCarousel } from '../utils/carousel.js';
 
-import portraitWebp from '../assets/images/hero/hero-800.webp';
-import portraitJpg from '../assets/images/hero/hero-1200.jpg';
+// IMG_1216, a different photo from the hero cutout (IMG_0620)
+import about480 from '../assets/images/about/alaa-about-480.webp';
+import about800 from '../assets/images/about/alaa-about-800.webp';
+import aboutJpg from '../assets/images/about/alaa-about-800.jpg';
 
 export function About() {
   return `
@@ -16,12 +19,17 @@ export function About() {
             <h2 class="section-head__title">${t('about.title')}</h2>
           </div>
 
+          ${IntroVideo()}
+
+          <div class="timeline-wrap" data-timeline-fx>
           <div class="carousel-head timeline__head reveal">
             <h3 class="timeline__title">${t('about.timeline.title')}</h3>
             ${CarouselNav('timeline-track', t('about.timeline.prev'), t('about.timeline.next'))}
           </div>
           <div class="carousel-track timeline" id="timeline-track" tabindex="0" role="region" aria-label="${t('about.timeline.title')}">
             ${Timeline()}
+          </div>
+          ${TimelineRail()}
           </div>
 
           <div class="about__block reveal">
@@ -47,12 +55,12 @@ export function About() {
 
         <div class="about__portrait-wrap reveal">
           <picture>
-            <source type="image/webp" srcset="${portraitWebp}" />
+            <source type="image/webp" srcset="${about480} 480w, ${about800} 800w" sizes="(min-width: 900px) 300px, 80vw" />
             <img
-              src="${portraitJpg}"
+              src="${aboutJpg}"
               alt="${t('hero.heroAlt')}"
-              width="400"
-              height="400"
+              width="800"
+              height="1000"
               loading="lazy"
               class="about__portrait"
             />

@@ -34,17 +34,19 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--bg-elev);
-  border: 1px solid var(--accent);
+  background: transparent;
+  border: 1px solid var(--line-strong);
   color: var(--accent);
-  font-size: var(--fs-micro);
+  font-family: var(--font-numeric);
+  font-size: var(--fs-small);
   margin-block-end: var(--space-3);
 }
 
 .timeline-card__year {
   display: block;
-  color: var(--ink-3);
-  font-size: var(--fs-micro);
+  color: var(--accent-light);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
   margin-block-end: var(--space-2);
 }
 
@@ -52,3 +54,69 @@
   color: var(--ink-2);
   font-size: var(--fs-small);
 }
+
+/* A4 — a rail under the journey cards that draws as the section scrolls by */
+.timeline-wrap {
+  position: relative;
+}
+
+.timeline-rail {
+  --p: 0;
+  position: relative;
+  height: 2px;
+  margin-block: var(--space-5) var(--space-2);
+  margin-inline: 8px;
+  background: var(--line);
+  border-radius: 2px;
+}
+
+.timeline-rail__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-gradient);
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+  border-radius: inherit;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+html[dir='rtl'] .timeline-rail__fill {
+  transform-origin: right center;
+}
+
+.timeline-rail__dot {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(var(--at) * 100%);
+  width: 12px;
+  height: 12px;
+  margin-block-start: -6px;
+  margin-inline-start: -6px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line-strong);
+  transition: background-color 300ms var(--ease), border-color 300ms var(--ease), transform 300ms var(--ease);
+}
+
+.timeline-rail__dot.is-lit {
+  background: var(--accent);
+  border-color: var(--accent-light);
+  transform: scale(1.2);
+}
+
+.timeline-card {
+  transition: border-color 400ms var(--ease), opacity 400ms var(--ease);
+  opacity: 0.55;
+}
+
+.timeline-card.is-lit {
+  opacity: 1;
+  border-color: rgba(180, 23, 185, 0.45);
+}
+
+.timeline-card.is-lit .timeline-card__marker {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.timeline-wrap { margin-block-end: var(--space-7); }

@@ -1,6 +1,8 @@
 import { site } from '../data/site.js';
 
-export function getWhatsAppUrl(lang) {
-  const message = site.whatsappMessage[lang] || site.whatsappMessage.en;
+// Every link carries the prefilled message; a project CTA adds which project the visitor came from.
+export function getWhatsAppUrl(lang, projectName) {
+  let message = site.whatsappMessage[lang] || site.whatsappMessage.en;
+  if (projectName) message += (site.whatsappProjectSuffix[lang] || site.whatsappProjectSuffix.en).replace('{name}', projectName);
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

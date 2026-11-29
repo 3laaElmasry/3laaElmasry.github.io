@@ -1,0 +1,32 @@
+/* A8 — moving between the home page and a project page morphs the project's screenshot
+   (cross-document View Transitions; browsers without it just navigate). */
+@view-transition {
+  navigation: auto;
+}
+
+.browser-frame__viewport,
+.phone__screen {
+  view-transition-name: var(--vt-name, none);
+}
+
+::view-transition-group(*) {
+  animation-duration: 550ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+/* A12 — language switch is a plain cross-fade; screenshots don't fly around */
+html.is-lang-swap .browser-frame__viewport,
+html.is-lang-swap .phone__screen {
+  view-transition-name: none;
+}
+
+html.is-lang-swap::view-transition-old(root),
+html.is-lang-swap::view-transition-new(root) {
+  animation-duration: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

@@ -1,0 +1,56 @@
+/* S3 — "want results like this?" under each project, opens WhatsApp with the project named. */
+.project-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(37, 211, 102, 0.06);
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.project-cta:hover,
+.project-cta:focus-visible {
+  border-color: rgba(37, 211, 102, 0.5);
+  background: rgba(37, 211, 102, 0.1);
+}
+
+.project-cta__icon {
+  display: inline-flex;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #05170c;
+}
+
+.project-cta__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.project-cta__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.project-cta__line {
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.project-cta__action {
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+}
+
+.project-cta--featured {
+  max-width: 420px;
+}

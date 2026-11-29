@@ -5,3 +5,6 @@ dist
 .vite
 playwright-report
 test-results
+
+# raw photo material, not needed by the site (about 21 MB)
+assets/face-frames/

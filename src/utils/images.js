@@ -13,6 +13,14 @@ export function getProjectImage(filename) {
   return imageMap[filename] || '';
 }
 
+// Desktop captures have a 720px-wide twin (scripts/make-card-images.mjs) for cards.
+export function getProjectSrcset(filename) {
+  const full = imageMap[filename];
+  const small = imageMap[filename.replace(/\.webp$/, '-720.webp')];
+  if (!full) return '';
+  return small ? `${small} 720w, ${full} 1440w` : '';
+}
+
 const themeModules = import.meta.glob('../assets/images/themes/*.{webp,jpg,jpeg,png}', {
   eager: true,
   import: 'default',

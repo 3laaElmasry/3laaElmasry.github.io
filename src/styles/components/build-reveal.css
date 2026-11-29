@@ -1,0 +1,79 @@
+/* A2 — the store builds itself: a wireframe of the page draws in (bar, hero, product row,
+   buy button), then the cover wipes down and the real screenshot shows. utils/buildReveal.js
+   adds .is-built. The screenshot itself is never clipped, so lazy-loading still sees it. */
+
+.build-skel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 8%;
+  padding: 6% 7%;
+  pointer-events: none;
+  background: var(--bg-elev);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 900ms cubic-bezier(0.65, 0, 0.25, 1) 750ms;
+}
+
+.build-skel > * {
+  display: block;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(224, 122, 228, 0.18);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 300ms var(--ease), transform 450ms var(--ease);
+}
+
+.build-skel__bar {
+  height: 9%;
+  min-height: 10px;
+}
+
+.build-skel__hero {
+  background: linear-gradient(120deg, rgba(180, 23, 185, 0.2), rgba(255, 255, 255, 0.05));
+}
+
+.build-skel__row {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6%;
+  background: none !important;
+  border: 0 !important;
+  height: 18%;
+  min-height: 22px;
+}
+
+.build-skel__row i {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.build-skel__btn {
+  justify-self: center;
+  width: 34%;
+  height: 7%;
+  min-height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  border: 0;
+}
+
+:is(.browser-frame--build, .phone--build).is-built .build-skel > * {
+  opacity: 1;
+  transform: none;
+}
+:is(.browser-frame--build, .phone--build).is-built .build-skel__hero { transition-delay: 120ms; }
+:is(.browser-frame--build, .phone--build).is-built .build-skel__row { transition-delay: 240ms; }
+:is(.browser-frame--build, .phone--build).is-built .build-skel__btn { transition-delay: 380ms; }
+
+:is(.browser-frame--build, .phone--build).is-built .build-skel {
+  clip-path: inset(100% 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-skel {
+    display: none;
+  }
+}

@@ -42,6 +42,8 @@ export function Engineering(lang) {
         ${proofRow()}
         ${ExperienceCard()}
 
+        <details class="engineering__more reveal">
+          <summary class="engineering__more-toggle">${t('engineering.more')}</summary>
         <div class="engineering__skills">
           <div class="carousel-head reveal">
             <h3 class="engineering__subhead">${t('engineering.skills.title')}</h3>
@@ -64,6 +66,7 @@ export function Engineering(lang) {
             ${devProjects.map((project) => DevProjectCard(project, lang)).join('')}
           </div>
         </div>
+        </details>
       </div>
     </section>
   `;

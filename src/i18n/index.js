@@ -30,9 +30,14 @@ export function setLang(lang) {
   } catch {
     /* localStorage unavailable */
   }
+  // the listener applies it (applyDocumentLang) inside the re-render, so a cross-fade
+  // can snapshot the old page before it flips direction
+  listeners.forEach((fn) => fn(lang));
+}
+
+export function applyDocumentLang(lang) {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  listeners.forEach((fn) => fn(lang));
 }
 
 export function onLangChange(fn) {

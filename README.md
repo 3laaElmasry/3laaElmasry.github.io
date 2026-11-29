@@ -1,6 +1,6 @@
 # Alaa Elmasry — Shopify Developer & CRO Specialist
 
-Personal portfolio site for Alaa Elmasry: a bilingual (Arabic/English), dark-themed, single-page portfolio showcasing Shopify store builds, conversion-rate-optimization work, and software-engineering background.
+Personal portfolio site for Alaa Elmasry: a bilingual (Arabic/English), black-and-magenta, single-page portfolio with a photo preloader, showcasing Shopify store builds, conversion-rate-optimization work, and software-engineering background.
 
 **Live:** https://3laaelmasry.github.io/
 
@@ -45,7 +45,7 @@ src/
 
 Every section renders in both English and Arabic (with full RTL support via CSS logical properties) from a single set of components — there is no separate RTL stylesheet or duplicated markup.
 
-Most multi-card sections (Services, Process, the Engineering sub-sections, About's timeline, Contact) are horizontally scrollable carousels built from a shared `utils/carousel.js` + `components/CarouselNav.js` + `styles/components/carousel.css` trio. The Selected Work section is the deliberate exception and stays as static cards with a "view story" modal.
+Most multi-card sections (Services, Process, the Engineering sub-sections, About's timeline, Contact) are horizontally scrollable carousels built from a shared `utils/carousel.js` + `components/CarouselNav.js` + `styles/components/carousel.css` trio. The Selected Work section is the deliberate exception and stays as static cards; each card links to its own case-study page at `/work/<id>/` (generated from `src/data/projects.js` by `scripts/gen-project-pages.mjs` before every build).
 
 See [`CLAUDE.md`](./CLAUDE.md) for the full content spec, design system, and build history, and [`DECISIONS.md`](./DECISIONS.md) for a chronological log of decisions made while building and iterating on the site.
 

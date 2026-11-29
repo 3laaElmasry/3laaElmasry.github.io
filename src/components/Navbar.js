@@ -3,6 +3,11 @@ import { getWhatsAppUrl } from '../utils/whatsapp.js';
 import { icon } from '../utils/icons.js';
 import { qs, qsa } from '../utils/dom.js';
 import { site } from '../data/site.js';
+import { initNavScroll } from '../utils/navScroll.js';
+import { homeUrl } from '../utils/routes.js';
+
+// must match the .mobile-menu transition in navbar.css
+const MENU_CLOSE_MS = 320;
 
 const NAV_LINKS = [
   { href: '#work', key: 'nav.work' },
@@ -12,26 +17,31 @@ const NAV_LINKS = [
   { href: '#contact', key: 'nav.contact' },
 ];
 
-function navLinksHtml(idPrefix) {
+// On a project page the same links lead back to the sections of the home page.
+function navLinksHtml(idPrefix, onHome) {
   return NAV_LINKS.map(
-    (link) => `<a href="${link.href}" class="${idPrefix}__link">${t(link.key)}</a>`
+    (link, index) =>
+      `<a href="${onHome ? link.href : homeUrl(link.href)}" class="${idPrefix}__link"${
+        onHome ? ` data-nav-target="${link.href.slice(1)}"` : ''
+      } style="--i:${index}">${t(link.key)}</a>`
   ).join('');
 }
 
-export function Navbar(lang) {
+export function Navbar(lang, { onHome = true, projectName } = {}) {
   const otherLangLabel = t('nav.langToggle');
   return `
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <header class="navbar" id="navbar">
       <div class="container navbar__inner">
-        <a href="#top" class="navbar__logo">${site.logoText}</a>
+        <a href="${onHome ? '#top' : homeUrl()}" class="navbar__logo">${site.logoText}</a>
         <nav class="navbar__links" aria-label="Primary">
-          ${navLinksHtml('navbar')}
+          ${navLinksHtml('navbar', onHome)}
         </nav>
         <div class="navbar__actions">
           <button type="button" class="lang-toggle" id="lang-toggle" aria-label="${
             lang === 'ar' ? 'Switch to English' : 'التبديل للعربية'
           }">${otherLangLabel}</button>
-          <a class="btn btn--whatsapp btn--sm navbar__whatsapp" href="${getWhatsAppUrl(lang)}" target="_blank" rel="noopener">
+          <a class="btn btn--whatsapp btn--sm navbar__whatsapp" href="${getWhatsAppUrl(lang, projectName)}" target="_blank" rel="noopener">
             ${icon('whatsapp')}<span>${t('nav.whatsapp')}</span>
           </a>
           <button type="button" class="navbar__burger" id="navbar-burger" aria-label="${t('nav.menuOpen')}" aria-expanded="false" aria-controls="mobile-menu">
@@ -46,9 +56,9 @@ export function Navbar(lang) {
           ${icon('close')}
         </button>
         <nav class="mobile-menu__links" aria-label="Mobile">
-          ${navLinksHtml('mobile-menu')}
+          ${navLinksHtml('mobile-menu', onHome)}
         </nav>
-        <a class="btn btn--whatsapp mobile-menu__whatsapp" href="${getWhatsAppUrl(lang)}" target="_blank" rel="noopener">
+        <a class="btn btn--whatsapp mobile-menu__whatsapp" href="${getWhatsAppUrl(lang, projectName)}" target="_blank" rel="noopener">
           ${icon('whatsapp')}<span>${t('nav.whatsapp')}</span>
         </a>
       </div>
@@ -63,11 +73,7 @@ export function initNavbar() {
   const closeBtn = qs('#mobile-menu-close');
   const langToggle = qs('#lang-toggle');
 
-  const onScroll = () => {
-    navbar.classList.toggle('navbar--scrolled', window.scrollY > 10);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  initNavScroll(navbar);
 
   function getFocusable() {
     return qsa('a[href], button:not([disabled])', menu);
@@ -88,15 +94,23 @@ export function initNavbar() {
     }
   }
 
+  let closeTimer;
+
   function openMenu() {
+    clearTimeout(closeTimer);
     menu.hidden = false;
+    // next frame, so the browser sees the closed state first and animates from it
+    requestAnimationFrame(() => menu.classList.add('is-open'));
     burger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     qs('.mobile-menu__close', menu)?.focus();
   }
 
   function closeMenu() {
-    menu.hidden = true;
+    menu.classList.remove('is-open');
+    closeTimer = setTimeout(() => {
+      menu.hidden = true;
+    }, MENU_CLOSE_MS);
     burger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
     burger.focus();

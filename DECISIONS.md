@@ -82,3 +82,59 @@ Owner: "خلي كل الاقسام كاروسيل ... عدا الاستورز س
 Converted every remaining static grid into a carousel using the shared `utils/carousel.js` / `CarouselNav.js` / `carousel.css` infrastructure: StatsStrip (4 stats), Process (4 steps), Engineering's proof row (3 stats), Skills groups and Dev Projects (already done in the previous round), About's Timeline (rewritten from a vertical connected-line list into horizontal numbered cards — the vertical "journey" metaphor didn't survive the conversion, but the owner's instruction was explicit and unqualified) and its Markets/Education meta pair, and Contact's 3 contact cards. Left untouched: Work (explicitly excluded), Hero/Navbar/Footer (not card grids), BrandsMarquee (already a continuous scroll, effectively a carousel already), and the single-item Experience Card (nothing to paginate with just one card).
 
 **Bug found and fixed during this pass:** `.about__grid`'s single-column mobile track was a bare `1fr`, and now that `.about__main` (the grid item) contains carousel tracks with wide flex content, the grid's min-content floor forced the whole page to overflow horizontally at 360-1024px (up to 767px wide inside a 390px viewport). This is the same class of bug fixed earlier in `work.css`/`hero.css`/`layout.css` — switched to `minmax(0, 1fr)` (and `minmax(0, 1fr) 300px` at the 900px+ two-column breakpoint). Re-verified the full 360/390/768/1024/1440 × EN/AR overflow sweep is clean after the fix.
+
+
+## 2026-11-15 — Redesign, motion, new service (owner request)
+
+> **Final state of the palette and fonts (later the same day):** the owner dropped the dark theme entirely and asked for a simple white site with good fonts, no Cairo. Live tokens: white ground, `#0e0e12` ink, violet `#6d28d9` accent. Fonts: Instrument Serif + Geist (EN), Alexandria + IBM Plex Sans Arabic (AR). The palette and type bullets below describe the dark rounds that led here and are kept as history; the header, motion, copy and service notes still apply.
+
+- **Palette went through three rounds in one day.** Bottle-green with brass, then midnight sapphire, were both rejected. The owner then shared the magenta-purple backdrop of his videos, and the palette was rebuilt from it: aubergine black `#0a0612`, cool white ink, violet-magenta accent `#c44dff`. The ground stays dark and the violet lives in glows, buttons and numbers, because a fully saturated purple page would bury the store screenshots.
+- **Type:** Bodoni Moda (EN) and El Messiri (AR) for display, Jost (EN) and IBM Plex Sans Arabic (AR) for body. Numerals use Bodoni at a low optical size (`'opsz' 11`), because the display cut made `+`, `×` and `<` nearly invisible.
+- **Portrait frame removed** (owner disliked the hairline arch). The portrait is a soft rounded rectangle that fades into the ground.
+- **Radii tightened** (24/16/10px to 10/6/4px); buttons are near-square except inside the header.
+- **Floating glass header** replaces the full-width sticky bar: detached from the top and sides, pill-shaped, blurred, with a border, narrowing slightly on scroll. Active-section highlighting and the progress bar live in `utils/navScroll.js`, which also tears down its listeners on re-render (the old inline scroll listener leaked one per language switch).
+- **Mobile menu** animates open (circle from the burger corner, staggered links). `hidden` is still set after the close transition so focus trapping and screen readers behave as before; the 320ms in `Navbar.js` must match the CSS.
+- **Project motion** lives in `project-motion.css`: alternating-side entrances, scroll-linked screenshot zoom behind `@supports (animation-timeline: view())`, pointer spotlight.
+- **Project copy rewritten** in both languages (one-liners, challenge, what I built, result). Facts and numbers are unchanged from CLAUDE.md section 3.
+- **Stats strip** lost its card boxes (hairline dividers) and hides its arrows from 640px up, where all four fit.
+- **Bidi fix:** project metric values (`×5`, `< 3 days`) are isolated LTR; they were rendering reversed in Arabic.
+- **New service "Theme Design from Scratch"** (`id: 'theme'`), placed second. `DesignToTheme.js` draws a wireframe-to-Liquid illustration instead of borrowing another theme demo.
+- Fonts still load from Google Fonts; no new dependencies were added.
+
+## 2026-11-28 — Black theme in his video magenta, preloader, cutout portrait, Ninja (owner request)
+
+- **Accent measured, not guessed.** Sampled the wall behind Alaa in frames of KFAW7259 (4K) and CRO: hue ≈297° in both, wall `#B417B9` / `#C517C9`, falloff `#720079`, shadow `#48004A`. The old `#6d28d9` was ~263° (bluer) and did not match. `#B417B9` became `--accent`; `#e07ae4` is the text tint because `#B417B9` itself is only ~3.6:1 on black.
+- **Black ground.** Owner asked for a black site. Tokens rewritten for dark; hard-coded light-only values fixed (featured card wash, design-to-theme blocks, navbar shadows, browser-frame dots, modal scrim, background orb). Background orbs dimmed to 0.22 so the hero glow stays the only strong magenta.
+- **Portrait.** 60 frames pulled from KFAW7259's 4K cut segments (the full videos were too big to copy from his PC), scored for face sharpness, 24 best saved to `assets/face-frames/`. Owner chose the cutout style. Frame 06 (mouth closed, hands together, looking at camera). `birefnet-portrait` was killed by the 8 GB memory limit; `isnet-general-use` gave clean hair edges. The chair stays in the cutout (it is part of his on-camera look and reads as a dark silhouette).
+- **Preloader.** Photo + name + a bar that fills in 2s, then the same `<img>` is translated/scaled onto the hero portrait's rect (WAAPI, 950ms) while the preloader ground fades to transparent; hero text, badges and reveals are held (`html.is-preloading`) until it lands. Lives outside `#app` so a language switch never re-runs it. Scroll is locked and reset to top during it.
+- **Screenshots.** Re-captured all sites with Playwright on 2026-11-28 (desktop full page ≤3000px, mobile viewport). Al Mosaad's page overflows to 1630px wide on desktop, so its shot was scaled to 1440. **Fakhmestaa is down** ("This store is currently unavailable") → kept the old screenshots and did not overwrite them; `screenshot-projects.mjs` now keeps an existing file instead of writing a placeholder when a site fails, and accepts slugs as arguments.
+- **Ninja** added after Alrajhi with the owner's numbers: delivery rate 39% → 83% (headline metric), 220000 sales (written "220K in sales"; the owner did not say the currency), online-payment funnel with free shipping, payment gateway activated, size chart rebuilt + size recommendation system. Added to the marquee. With 5 grid cards the odd last card is centred under the pairs.
+- **Portrait replaced the same night.** The owner didn't like the video-frame cutout and sent three photos of himself (a close selfie, a walking shot, a standing shot). Picked **IMG_1216** (standing, looking at the camera, sharp, hand in pocket); the walking shot was softer and smaller, the selfie too close for a waist-up cutout. Alpha matting was turned off because it left a white fuzz on the shirt edge. Hero portrait narrowed to 340px max (preloader 230px) because the new crop is much taller than the old one.
+- **2026-11-29: portrait replaced again + bar 1.5s.** Owner picked his mirror photo IMG_0620 over IMG_1216 (night flash beach photos were judged unsuitable: flash-flattened face, head tilted back). Bar shortened to 1.5s on his request. Hero back to 400px max because the new crop is wider.
+
+## 2026-11-29 — Project pages, structure and motion (owner picked S1 S2 S3 S5 S7, A1 A2 A3 A4 A5 A6 A8 A9 A12)
+
+- Researched portfolio structure/animation practice and gave the owner 7 structure + 12 animation ideas; he chose the set above and asked for maximum performance.
+- **Project pages as real HTML files** (Vite multi-page), not hash routes: shareable links, indexable, and cross-document View Transitions only work between real documents. Pages are generated from `projects.js` so data stays in one place.
+- **Modal removed** in favour of the pages (less JS on the home page, one way to read a story).
+- **Intro video:** none of his reels is a pure self-introduction, so the CRO reel (most on-brand: "Conversion Rate: the number nobody can promise you") is used, labelled honestly as a clip from his channel, in Arabic. Poster = a frame of him, not the motion-graphic cover. Loaded on click only.
+- **Timeline rail:** the journey is a horizontal carousel (owner rule), so the rail draws with vertical scroll and the carousel follows the step that just lit, unless the visitor is swiping it.
+- **A2 bug avoided:** clipping the `<img>` with `clip-path` stopped Chrome from lazy-loading it (it counts as not visible); the reveal now wipes a cover off instead.
+- Lighthouse aria-prohibited-attr: animated numbers/words had `aria-label` on spans; replaced with a visually-hidden copy of the text.
+- Old files no longer used (can be deleted): `src/components/ProjectModal.js`, `src/components/Process.js`, `src/styles/components/modal.css`, `src/assets/images/portrait/alaa-674.webp|alaa-800.*|alaa-1100.webp`, `src/assets/images/hero/*` (only `assets/hero.JPG` must stay).
+- `HANDOFF.md` added for the local Claude Code session: delete the unused files, build, commit, push, verify the live site, and three open questions for the owner. `assets/face-frames/` is now git-ignored (raw material, 21 MB).
+
+## 2026-11-29 (later) — Owner answers: EGP, remove Fakhmestaa, no mirroring; Bahary added
+
+- Ninja's 220,000 is **EGP revenue** → copy now says "220K EGP in sales" / "مبيعاته 220 ألف جنيه".
+- **Fakhmestaa removed** (store down). Its two numbers left the site with it: the stats strip `1000+ Orders` became `83%` Delivery rate (Ninja, labelled as such), and the hero chip became "83% delivery rate" → scrolls to Ninja. Marquee reordered to match the Work order.
+- Hero photo is **not** mirrored in Arabic (owner: no).
+- **Bahary (bahary.shop) added after Ninja**, UAE oversized-menswear label. No number from the owner, so it is highlight-only ("UAE market · Oversized menswear") with no Challenge/Result, and "What I built" only describes what the live store shows. Screenshots captured 2026-11-29; the desktop capture is 900px tall because the store scrolls inside its own container.
+
+## 2026-11-29 (night) — Stores shown on phones instead of desktop
+
+- Owner noticed the stores were shown in desktop mode and wanted mobile. Agreed: his clients sell mostly through phones, his visitors come from TikTok/Instagram on phones, and a desktop screenshot shrunk onto a phone is unreadable. Swapping the image alone would have made very tall cards, so the cards were rebuilt: one row each, phone beside the story, alternating sides; Al Mosaad gets a fan of three phones (home, best sellers, product page); project pages put the phone next to the title and keep the desktop shot further down.
+- New full-height mobile captures for every store (`scripts/screenshot-mobile.mjs`). Naila and Bahary, which only gave 900px on desktop, capture fully on mobile.
+- The inside of each phone auto-scrolls while on screen (CSS, `100cqh` container units) and plays the "builds itself" reveal first. A9 (phone peeking from behind the desktop shot) was dropped as redundant.
+- Performance: the first version let the browser fetch all eight tall phone images during the preloader (Lighthouse home 80, LCP 4.5s). They now load from `data-src` only near the viewport → home 91–97, project pages ~97–100.
+- Contrast: highlight lines ("Official EMTOP importer", "UAE market…") used `--accent` (#b417b9, ~3.6:1 on black) → now `--accent-light`.
